@@ -7,6 +7,8 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-snappy: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.7, 0.5, 1);
 }
 
 html {
@@ -44,16 +46,6 @@ html {
 }
 
 /* ---------- Core keyframes ---------- */
-@keyframes pageEnter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0) scale(0.992);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 @keyframes cardEnter {
   from {
     opacity: 0;
@@ -67,11 +59,14 @@ html {
 @keyframes subjectIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 20px, 0) scale(0.94) rotate(0.6deg);
+    transform: translate3d(0, 46px, 0) scale(0.83) rotate(-2.4deg);
   }
-  65% {
+  56% {
     opacity: 1;
-    transform: translate3d(0, -3px, 0) scale(1.01) rotate(-0.15deg);
+    transform: translate3d(0, -14px, 0) scale(1.052) rotate(0.85deg);
+  }
+  79% {
+    transform: translate3d(0, 5px, 0) scale(0.984) rotate(-0.3deg);
   }
   100% {
     opacity: 1;
@@ -101,11 +96,14 @@ html {
 @keyframes popChip {
   0% {
     opacity: 0;
-    transform: scale(0.6) translateY(8px);
+    transform: scale(0.35) translateY(16px) rotate(-9deg);
   }
-  65% {
+  60% {
     opacity: 1;
-    transform: scale(1.1) translateY(-2px);
+    transform: scale(1.2) translateY(-4px) rotate(3.5deg);
+  }
+  82% {
+    transform: scale(0.97) translateY(1px) rotate(-1deg);
   }
   100% {
     opacity: 1;
@@ -114,10 +112,13 @@ html {
 }
 @keyframes segmentPop {
   0% {
-    transform: scale(0.92);
+    transform: scale(0.78) rotate(-3.5deg);
   }
-  60% {
-    transform: scale(1.06);
+  55% {
+    transform: scale(1.17) rotate(1.8deg);
+  }
+  80% {
+    transform: scale(0.96) rotate(-0.5deg);
   }
   100% {
     transform: scale(1);
@@ -126,11 +127,11 @@ html {
 @keyframes iconPop {
   0% {
     opacity: 0;
-    transform: scale(0.4) rotate(-25deg);
+    transform: scale(0.1) rotate(-60deg);
   }
-  70% {
+  66% {
     opacity: 1;
-    transform: scale(1.15) rotate(6deg);
+    transform: scale(1.34) rotate(14deg);
   }
   100% {
     opacity: 1;
@@ -143,7 +144,7 @@ html {
     transform: translateY(0) rotate(0deg);
   }
   50% {
-    transform: translateY(-7px) rotate(-4deg);
+    transform: translateY(-8px) rotate(-6deg);
   }
 }
 @keyframes dotPulse {
@@ -204,8 +205,11 @@ html {
   0% {
     transform: scaleY(0);
   }
-  70% {
-    transform: scaleY(1.06);
+  62% {
+    transform: scaleY(1.12);
+  }
+  82% {
+    transform: scaleY(0.95);
   }
   100% {
     transform: scaleY(1);
@@ -222,15 +226,37 @@ html {
     transform: scaleX(1);
   }
 }
-@keyframes barShimmer {
-  0%,
-  100% {
-    transform: translateX(-120%) skewX(-20deg);
-    opacity: 0.35;
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+    opacity: 0;
   }
-  50% {
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(160%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+@keyframes barSweep {
+  0% {
+    transform: translateX(-130%) skewX(-20deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  34% {
     transform: translateX(160%) skewX(-20deg);
-    opacity: 0.85;
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(160%) skewX(-20deg);
+    opacity: 0;
   }
 }
 @keyframes heroGlow {
@@ -310,28 +336,17 @@ html {
     transform: none;
   }
 }
-@keyframes drawerSpringIn {
-  0% {
-    opacity: 0.2;
-    transform: translateX(70px) scale(0.97);
-  }
-  62% {
-    opacity: 1;
-    transform: translateX(-8px) scale(1.008);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
 @keyframes toastBounceIn {
   0% {
     opacity: 0;
-    transform: translate(-50%, 30px) scale(0.78);
+    transform: translate(-50%, 50px) scale(0.64) rotate(-2.5deg);
   }
-  62% {
+  58% {
     opacity: 1;
-    transform: translate(-50%, -7px) scale(1.04);
+    transform: translate(-50%, -12px) scale(1.08) rotate(0.8deg);
+  }
+  80% {
+    transform: translate(-50%, 3px) scale(0.985) rotate(-0.3deg);
   }
   100% {
     opacity: 1;
@@ -341,14 +356,14 @@ html {
 @keyframes confirmWobble {
   0% {
     opacity: 0;
-    transform: scale(0.5) rotate(-18deg);
+    transform: scale(0.25) rotate(-45deg);
   }
   55% {
     opacity: 1;
-    transform: scale(1.14) rotate(7deg);
+    transform: scale(1.26) rotate(13deg);
   }
-  75% {
-    transform: scale(0.96) rotate(-4deg);
+  76% {
+    transform: scale(0.94) rotate(-6deg);
   }
   100% {
     opacity: 1;
@@ -403,6 +418,46 @@ html {
     transform: none;
   }
 }
+@keyframes headerInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rowSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-26px, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes entryIn {
+  from {
+    opacity: 0;
+    transform: translate3d(38px, 14px, 0) scale(0.94) rotate(0.8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes starDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.32;
+  }
+  to {
+    transform: translate3d(20px, -14px, 0) scale(1.06);
+    opacity: 0.48;
+  }
+}
 
 /* ---------- Sidebar ---------- */
 .sidebar {
@@ -412,8 +467,11 @@ html {
   transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .brand:hover .brand-mark {
-  transform: rotate(-7deg) scale(1.1);
-  box-shadow: 0 8px 22px -8px rgba(203, 243, 106, 0.7);
+  transform: rotate(-10deg) scale(1.14);
+  box-shadow: 0 10px 26px -8px rgba(203, 243, 106, 0.75);
+}
+.brand:hover .brand-mark i {
+  animation: brandBar 0.55s ease-out;
 }
 .brand-mark i {
   transform-origin: bottom center;
@@ -431,9 +489,9 @@ html {
 .nav-item {
   position: relative;
   overflow: hidden;
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
-  animation: navItemIn 0.3s var(--ease-out-expo) backwards;
-  animation-delay: calc(min(var(--nav-i, 0), 4) * 20ms + 20ms);
+  transition: transform 0.24s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  animation: navItemIn 0.34s var(--ease-out-expo) backwards;
+  animation-delay: calc(min(var(--nav-i, 0), 4) * 22ms + 20ms);
 }
 .nav-item:nth-child(1) {
   --nav-i: 0;
@@ -461,13 +519,16 @@ html {
   }
 }
 .nav-item:hover {
-  transform: translateX(4px);
+  transform: translateX(6px);
+}
+.nav-item:active {
+  transform: translateX(2px) scale(0.97);
 }
 .nav-item svg {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.26s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .nav-item:hover svg {
-  transform: scale(1.14) rotate(-6deg);
+  transform: scale(1.22) rotate(-10deg);
 }
 .nav-item.is-active::after {
   content: '';
@@ -485,17 +546,17 @@ html {
   animation: iconPop 0.5s var(--ease-spring);
 }
 .profile-card {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.24s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .profile-card:hover {
-  transform: translateY(-3px) scale(1.015);
-  border-color: rgba(203, 243, 106, 0.32);
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(203, 243, 106, 0.38);
 }
 .profile-card .avatar {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.28s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .profile-card:hover .avatar {
-  transform: rotate(-9deg) scale(1.08);
+  transform: rotate(-12deg) scale(1.12);
 }
 .privacy-note:hover svg {
   animation: iconBounce 0.7s ease;
@@ -509,20 +570,20 @@ html {
   animation: titleIn 0.3s var(--ease-out-expo) backwards;
 }
 .hy-switcher button {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .hy-switcher button:hover {
-  transform: translateY(-2px) scale(1.05);
+  transform: translateY(-3px) scale(1.08);
 }
 .hy-switcher button.is-active {
   animation: segmentPop 0.28s var(--ease-spring);
 }
 .topbar-theme svg {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.42s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
   animation: iconPop 0.55s var(--ease-spring) backwards;
 }
 .topbar-theme:hover svg {
-  transform: rotate(180deg) scale(1.14);
+  transform: rotate(180deg) scale(1.2);
 }
 .topbar-add {
   position: relative;
@@ -546,14 +607,30 @@ html {
 .btn {
   position: relative;
   overflow: hidden;
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-fluid), box-shadow 0.24s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--ink) 70%, transparent);
+  transform: translateY(-2px) scale(1.025);
+  box-shadow: 0 14px 28px -16px color-mix(in srgb, var(--ink) 72%, transparent);
 }
 .btn:active:not(:disabled) {
-  transform: translateY(1px) scale(0.96);
+  transform: translateY(1px) scale(0.94);
+}
+.btn-soft::before,
+.btn-ghost::before,
+.btn-danger-ghost::before {
+  content: '';
+  position: absolute;
+  inset: -20% -12%;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.34) 50%, transparent 70%);
+  transform: translateX(-140%) skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.btn-soft:hover::before,
+.btn-ghost:hover::before,
+.btn-danger-ghost:hover::before {
+  animation: sheenSweep 0.75s ease-out;
 }
 .btn-primary::after,
 .btn-accent::after {
@@ -570,29 +647,29 @@ html {
   transform: translateX(130%) skewX(-16deg);
 }
 .icon-btn {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-pop), box-shadow 0.22s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .icon-btn:hover {
-  transform: translateY(-2px) scale(1.08) rotate(3deg);
-  box-shadow: 0 10px 20px -14px color-mix(in srgb, var(--ink) 65%, transparent);
+  transform: translateY(-2px) scale(1.12) rotate(-8deg);
+  box-shadow: 0 12px 22px -14px color-mix(in srgb, var(--ink) 65%, transparent);
 }
 .icon-btn:active {
-  transform: scale(0.92);
+  transform: scale(0.9);
 }
 .icon-btn-danger:hover {
-  transform: translateY(-2px) scale(1.1) rotate(-6deg);
+  transform: translateY(-2px) scale(1.14) rotate(-10deg);
 }
 .link-btn {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .link-btn:hover {
-  transform: translateX(3px);
+  transform: translateX(2px);
 }
 .link-btn svg {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.26s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .link-btn:hover svg {
-  transform: translateX(3px);
+  transform: translateX(5px) scale(1.08);
 }
 .segmented button.is-active {
   animation: segmentPop 0.28s var(--ease-spring);
@@ -603,7 +680,8 @@ input[type='password'],
 input[type='search'],
 input[type='date'],
 select {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.2s var(--ease-fluid), box-shadow 0.2s var(--ease-fluid), opacity 0.2s,
+    background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 input:focus,
 select:focus {
@@ -611,21 +689,60 @@ select:focus {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 12%, transparent);
 }
 .soft-badge {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .soft-badge:hover {
-  transform: translateY(-1px) scale(1.04);
+  transform: translateY(-2px) scale(1.07);
 }
 
 /* ---------- Page system ---------- */
+/* Seiten und Karten schwingen weich ein und federn leicht nach. */
+@keyframes liquidPageIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 42px, 0) rotateX(7deg) scale(0.93);
+  }
+  56% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, -10px, 0) rotateX(-1.1deg) scale(1.01);
+  }
+  80% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 3px, 0) rotateX(0.3deg) scale(0.998);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes liquidCardIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 50px, 0) scale(0.88) rotate(-1.6deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(0, -14px, 0) scale(1.034) rotate(0.55deg);
+  }
+  78% {
+    transform: translate3d(0, 5px, 0) scale(0.989) rotate(-0.2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
 .page {
-  animation: pageEnter 0.34s var(--ease-out-expo) backwards;
+  animation: liquidPageIn 0.58s var(--ease-fluid) backwards;
 }
 .page-header > :first-child {
-  animation: slideUpFade 0.34s var(--ease-out-expo) 0ms backwards;
+  animation: slideUpFade 0.42s var(--ease-fluid) 30ms backwards;
 }
 .page-header > :last-child {
-  animation: slideUpFade 0.34s var(--ease-out-expo) 0ms backwards;
+  animation: headerInRight 0.42s var(--ease-fluid) 60ms backwards;
+}
+.section-head {
+  animation: slideUpFade 0.4s var(--ease-fluid) 90ms backwards;
 }
 
 .dash-top > :nth-child(2),
@@ -638,8 +755,8 @@ select:focus {
 .abi-rail > .card,
 .subjects-toolbar,
 .table-card {
-  animation: cardEnter 0.38s var(--ease-out-expo) backwards;
-  animation-delay: calc(min(var(--enter-i, 0), 3) * 28ms + 20ms);
+  animation: liquidCardIn 0.62s var(--ease-fluid) backwards;
+  animation-delay: calc(min(var(--enter-i, 0), 5) * 28ms + 30ms);
 }
 
 .dash-top > :nth-child(2) {
@@ -687,12 +804,8 @@ select:focus {
 /* ---------- Dashboard hero ---------- */
 .hero-card,
 .abi-hero-card {
-  animation: cardEnter 0.42s var(--ease-out-expo) backwards;
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
-}
-.hero-card:hover,
-.abi-hero-card:hover {
-  box-shadow: 0 36px 80px -34px rgba(10, 20, 14, 0.85);
+  animation: liquidCardIn 0.72s var(--ease-fluid) backwards;
+  transition: transform 0.22s var(--ease-fluid), box-shadow 0.28s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .hero-glow {
   animation: heroGlow 14s ease-in-out infinite alternate;
@@ -702,6 +815,21 @@ select:focus {
   animation: dotPulse 2.4s ease-in-out infinite;
   will-change: transform, opacity;
 }
+.hero-number,
+.hero-grade,
+.hero-delta,
+.hero-unit {
+  transition: transform 0.3s var(--ease-pop);
+}
+.hero-card:hover .hero-number {
+  transform: translateY(-3px) scale(1.03);
+}
+.hero-card:hover .hero-grade {
+  transform: rotate(-3deg) scale(1.08);
+}
+.hero-card:hover .hero-delta {
+  transform: scale(1.05);
+}
 .hero-number {
   animation: heroNumberIn 0.5s var(--ease-spring) 30ms backwards;
   text-shadow: 0 0 36px rgba(203, 243, 106, 0.14);
@@ -709,11 +837,14 @@ select:focus {
 @keyframes heroNumberIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 18px, 0) scale(0.68);
+    transform: translate3d(0, 28px, 0) scale(0.48) rotate(-3deg);
   }
-  65% {
+  60% {
     opacity: 1;
-    transform: translate3d(0, -3px, 0) scale(1.05);
+    transform: translate3d(0, -6px, 0) scale(1.1) rotate(1deg);
+  }
+  80% {
+    transform: translate3d(0, 2px, 0) scale(0.98) rotate(-0.3deg);
   }
   100% {
     opacity: 1;
@@ -728,13 +859,34 @@ select:focus {
   animation: slideUpFade 0.36s var(--ease-out-expo) 120ms backwards;
 }
 .hero-bars .hero-bar-col {
-  animation: slideUpFade 0.3s var(--ease-out-expo) backwards;
+  animation: slideUpFade 0.34s var(--ease-out-expo) backwards;
+  transition: transform 0.26s var(--ease-fluid), opacity 0.24s ease;
+}
+.hero-bars .hero-bar-col:nth-child(1) {
+  animation-delay: 40ms;
+}
+.hero-bars .hero-bar-col:nth-child(2) {
+  animation-delay: 80ms;
+}
+.hero-bars .hero-bar-col:nth-child(3) {
+  animation-delay: 120ms;
+}
+.hero-bars .hero-bar-col:nth-child(4) {
+  animation-delay: 160ms;
+}
+.hero-card:hover .hero-bar-col {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+.hero-card:hover .hero-bar-col.is-active {
+  opacity: 1;
+  transform: translateY(-4px);
 }
 .hero-bar-fill {
   position: relative;
   overflow: hidden;
   transform-origin: bottom center;
-  animation: barRise 0.55s var(--ease-snappy) backwards;
+  animation: barRise 0.6s var(--ease-snappy) 80ms backwards;
 }
 .hero-bar-col.is-active .hero-bar-fill {
   box-shadow: 0 0 22px rgba(203, 243, 106, 0.45);
@@ -742,44 +894,50 @@ select:focus {
 .hero-bar-col.is-active .hero-bar-fill::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
-  animation: barShimmer 0.9s ease-out 0.18s 1 both;
+  inset: -20% 0;
+  background: linear-gradient(105deg, transparent 25%, rgba(255, 255, 255, 0.6) 50%, transparent 75%);
+  transform: translateX(-130%) skewX(-20deg);
+  opacity: 0;
+  animation: barSweep 3.8s ease-in-out 0.8s infinite;
 }
 
 .progress > span {
   position: relative;
   overflow: hidden;
   transform-origin: left center;
-  animation: progressGrow 0.6s var(--ease-snappy) 40ms backwards;
+  animation: progressGrow 0.65s var(--ease-snappy) 40ms backwards;
 }
 .progress > span::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
-  transform: translateX(-120%) skewX(-18deg);
-  animation: barShimmer 1s ease-out 0.2s 1 both;
+  background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.5) 50%, transparent 75%);
+  transform: translateX(-130%) skewX(-18deg);
+  transition: transform 0.85s var(--ease-out-expo);
+  animation: sheenSweep 0.95s ease-out 0.18s 1;
+}
+.progress:hover > span::after {
+  transform: translateX(160%) skewX(-18deg);
 }
 
 .abi-mini {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.24s var(--ease-fluid), box-shadow 0.28s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .abi-mini:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 46px -30px rgba(22, 29, 24, 0.4);
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 26px 50px -30px rgba(22, 29, 24, 0.42);
 }
 .abi-mini-forecast {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .abi-mini-forecast:hover {
-  transform: translateY(-2px) scale(1.012);
+  transform: translateY(-2px) scale(1.025);
   border-color: var(--accent-soft-ink);
 }
 
 /* ---------- Subject cards ---------- */
 .subject-grid > * {
-  animation: subjectIn 0.38s var(--ease-out-expo) backwards;
+  animation: subjectIn 0.58s var(--ease-fluid) backwards;
   animation-delay: calc(min(var(--enter-i, 0), 4) * 26ms + 20ms);
 }
 .subject-grid > :nth-child(1) {
@@ -819,41 +977,55 @@ select:focus {
   --enter-i: 11;
 }
 .subject-card {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.16s var(--ease-fluid), box-shadow 0.28s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .subject-card::before {
-  width: 3px;
+  width: 4px;
   transition: opacity 0.2s ease;
 }
 .subject-card:hover {
-  transform: translateY(-6px) scale(1.024);
-  box-shadow: 0 22px 42px -26px color-mix(in srgb, var(--subject) 55%, rgba(22, 29, 24, 0.45));
+  --lift: -7px;
+  --zoom: 1.028;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px)) scale(var(--zoom, 1));
+  border-color: color-mix(in srgb, var(--subject) 48%, var(--line));
+  box-shadow: 0 26px 48px -28px color-mix(in srgb, var(--subject) 58%, rgba(22, 29, 24, 0.45)), 0 0 0 1px color-mix(in srgb, var(--subject) 18%, transparent);
+}
+.subject-card:active {
+  --lift: -2px;
+  --zoom: 0.982;
+  transition-duration: 0.1s;
 }
 .subject-icon {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.28s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .subject-card:hover .subject-icon {
-  transform: scale(1.16) rotate(-8deg);
-  box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--subject) 60%, transparent);
+  transform: scale(1.2) rotate(-10deg);
+  box-shadow: 0 12px 22px -12px color-mix(in srgb, var(--subject) 65%, transparent);
 }
 .subject-add {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .subject-card:hover .subject-add {
-  transform: rotate(90deg) scale(1.12);
+  transform: rotate(90deg) scale(1.14);
 }
 .subject-card .sparkline {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.25s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .subject-card:hover .sparkline {
-  transform: scale(1.07) translateY(-1px);
+  transform: scale(1.09) translateY(-2px);
 }
 .score-num {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.28s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .subject-card:hover .score-num {
-  transform: scale(1.08);
-  color: color-mix(in srgb, var(--subject) 72%, var(--ink));
+  transform: scale(1.1);
+  color: color-mix(in srgb, var(--subject) 76%, var(--ink));
+}
+.subject-card .grade-pill {
+  transition: transform 0.28s var(--ease-pop);
+}
+.subject-card:hover .grade-pill {
+  transform: scale(1.09) rotate(-2deg);
 }
 
 /* ---------- Charts ---------- */
@@ -863,11 +1035,13 @@ select:focus {
   animation: drawLine 0.65s ease-out 0.08s forwards;
 }
 .sparkline-dot {
-  opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: svgDotPop 0.3s var(--ease-spring) forwards;
-  animation-delay: 0.45s;
+  transition: transform 0.26s var(--ease-pop);
+  animation: svgDotPop 0.3s var(--ease-spring) 0.45s backwards;
+}
+.subject-card:hover .sparkline-dot {
+  transform: scale(1.5);
 }
 .sparkline-ghost {
   stroke-dasharray: 3 4;
@@ -883,19 +1057,20 @@ select:focus {
   animation: drawLine 0.8s ease-out 0.08s forwards;
 }
 .trend-area {
-  opacity: 0;
-  animation: fadeIn 0.45s ease 0.4s forwards;
+  animation: fadeIn 0.45s ease 0.4s backwards;
 }
 .trend-dot,
 .trend-value {
-  opacity: 0;
-  animation: svgDotPop 0.3s var(--ease-spring) forwards;
-  animation-delay: 0.55s;
   transform-box: fill-box;
   transform-origin: center;
+  transition: transform 0.26s var(--ease-pop);
+  animation: svgDotPop 0.3s var(--ease-spring) 0.55s backwards;
 }
 .trend-value {
   animation-name: slideUpFade;
+}
+.trend-card:hover .trend-dot {
+  transform: scale(1.35);
 }
 .trend-dot-halo {
   transform-box: fill-box;
@@ -907,12 +1082,22 @@ select:focus {
 }
 .focus-item {
   animation: slideUpFade 0.34s var(--ease-out-expo) 20ms backwards;
+  transition: transform 0.24s var(--ease-fluid);
 }
 .focus-item:nth-child(2) {
   animation-delay: 50ms;
 }
+.focus-item:hover {
+  transform: translateX(4px);
+}
+.focus-item .subject-chip {
+  transition: transform 0.26s var(--ease-pop);
+}
+.focus-item:hover .subject-chip {
+  transform: scale(1.14) rotate(-6deg);
+}
 .rail-card {
-  animation: cardEnter 0.38s var(--ease-out-expo) 40ms backwards;
+  animation: liquidCardIn 0.52s var(--ease-fluid) 40ms backwards;
 }
 .rail-card:nth-child(2) {
   animation-delay: 80ms;
@@ -922,47 +1107,119 @@ select:focus {
   will-change: transform;
 }
 .empty-card {
-  animation: cardEnter 0.34s var(--ease-out-expo) 40ms backwards;
+  animation: liquidCardIn 0.52s var(--ease-fluid) 40ms backwards;
 }
 
 /* ---------- Tables & lists ---------- */
 .filter-chip {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
   animation: popChip 0.42s var(--ease-spring) backwards;
 }
 .subjects-table tbody tr {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  --row-i: 5;
+  transition: transform 0.22s var(--ease-fluid), background-color 0.2s, border-color 0.2s, color 0.2s;
+  animation: rowSlideIn 0.38s var(--ease-fluid) backwards;
+  animation-delay: calc(var(--row-i) * 22ms + 40ms);
+}
+.subjects-table tbody tr:nth-child(1) {
+  --row-i: 0;
+}
+.subjects-table tbody tr:nth-child(2) {
+  --row-i: 1;
+}
+.subjects-table tbody tr:nth-child(3) {
+  --row-i: 2;
+}
+.subjects-table tbody tr:nth-child(4) {
+  --row-i: 3;
+}
+.subjects-table tbody tr:nth-child(5) {
+  --row-i: 4;
+}
+.subjects-table tbody tr:nth-child(6) {
+  --row-i: 5;
 }
 .subjects-table tbody tr:hover {
   background: color-mix(in srgb, var(--accent) 12%, var(--surface));
 }
+.subjects-table tbody tr .row-chev,
+.subjects-table tbody tr .subject-icon,
+.subjects-table tbody tr .point-chip,
+.subjects-table tbody tr .grade-pill {
+  transition: transform 0.24s var(--ease-pop);
+}
+.subjects-table tbody tr:hover .row-chev {
+  transform: translateX(4px);
+}
+.subjects-table tbody tr:hover .subject-icon {
+  transform: scale(1.12) rotate(-8deg);
+}
+.subjects-table tbody tr:hover .point-chip {
+  transform: scale(1.1);
+}
+.subjects-table tbody tr:hover .grade-pill {
+  transform: scale(1.09) rotate(-2deg);
+}
 .grade-table tbody tr {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  --row-i: 6;
+  transition: transform 0.22s var(--ease-fluid), background-color 0.2s, border-color 0.2s, color 0.2s;
+  animation: rowSlideIn 0.38s var(--ease-fluid) backwards;
+  animation-delay: calc(var(--row-i) * 18ms + 40ms);
+}
+.grade-table tbody tr:nth-child(1) {
+  --row-i: 0;
+}
+.grade-table tbody tr:nth-child(2) {
+  --row-i: 1;
+}
+.grade-table tbody tr:nth-child(3) {
+  --row-i: 2;
+}
+.grade-table tbody tr:nth-child(4) {
+  --row-i: 3;
+}
+.grade-table tbody tr:nth-child(5) {
+  --row-i: 4;
+}
+.grade-table tbody tr:nth-child(6) {
+  --row-i: 5;
+}
+.grade-table tbody tr:nth-child(7) {
+  --row-i: 6;
 }
 .grade-table tbody tr:hover {
-  transform: translateX(3px);
+  transform: translateX(4px);
 }
 
 /* ---------- Tools ---------- */
 .tool-card {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s var(--ease-fluid), box-shadow 0.28s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .tool-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 48px -30px rgba(22, 29, 24, 0.38);
+  --lift: -6px;
+  --zoom: 1.01;
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px)) scale(var(--zoom, 1));
+  box-shadow: 0 28px 54px -30px rgba(22, 29, 24, 0.42);
+}
+.tool-card:active {
+  --lift: -2px;
+  --zoom: 0.995;
+  transition-duration: 0.1s;
 }
 .converter-result {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.26s var(--ease-pop), box-shadow 0.26s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .converter-result:hover {
-  transform: translateY(-3px) scale(1.015);
-  box-shadow: 0 18px 34px -24px color-mix(in srgb, var(--tone-strong) 60%, transparent);
+  transform: translateY(-4px) scale(1.025) rotate(-1deg);
+  box-shadow: 0 20px 36px -22px color-mix(in srgb, var(--tone-strong) 65%, transparent);
 }
 .calc-result {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.24s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .calc-result:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.01);
   border-color: var(--line-strong);
 }
 
@@ -971,49 +1228,85 @@ select:focus {
   animation: heroNumberIn 0.5s var(--ease-spring) 30ms backwards;
 }
 .abi-stat {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .abi-stat:hover {
-  transform: translateY(-4px) scale(1.04);
-  background: rgba(255, 255, 255, 0.11);
+  transform: translateY(-5px) scale(1.055);
+  background: rgba(255, 255, 255, 0.12);
 }
 .abi-card,
 .abi-checks-card {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.24s var(--ease-fluid), box-shadow 0.28s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .abi-card:hover,
 .abi-checks-card:hover {
+  transform: translateY(-3px);
   border-color: var(--line-strong);
+  box-shadow: 0 26px 52px -32px rgba(22, 29, 24, 0.4);
+}
+.check-row {
+  transition: transform 0.22s var(--ease-fluid), opacity 0.2s;
+}
+.check-row:hover {
+  transform: translateX(4px);
+}
+.check-icon {
+  transition: transform 0.26s var(--ease-pop);
+}
+.check-row:hover .check-icon {
+  transform: scale(1.14) rotate(-8deg);
 }
 .exam-row {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-fluid), box-shadow 0.24s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .exam-row:hover {
-  transform: translateY(-2px) translateX(2px);
-  box-shadow: 0 12px 26px -22px rgba(22, 29, 24, 0.35);
+  transform: translateY(-2px) translateX(4px);
+  box-shadow: 0 14px 28px -22px rgba(22, 29, 24, 0.38);
+}
+.exam-role {
+  transition: transform 0.26s var(--ease-pop);
+}
+.exam-row:hover .exam-role {
+  transform: scale(1.1) rotate(-4deg);
 }
 .course-row {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .course-row:hover {
-  transform: translateX(3px);
+  transform: translateX(4px);
+}
+.course-row .subject-chip {
+  transition: transform 0.26s var(--ease-pop);
+}
+.course-row:hover .subject-chip {
+  transform: scale(1.12) rotate(-6deg);
 }
 .course-chip {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .course-chip:hover {
-  transform: translateY(-3px) scale(1.1) rotate(-2deg);
-  box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--tone-strong) 60%, transparent);
+  transform: translateY(-4px) scale(1.14) rotate(-3deg);
+  box-shadow: 0 12px 20px -12px color-mix(in srgb, var(--tone-strong) 65%, transparent);
+}
+.course-chip:active {
+  transform: scale(0.9);
 }
 .course-chip.is-included {
   animation: segmentPop 0.28s var(--ease-spring);
 }
 .abi-forecast {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-fluid), box-shadow 0.24s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .abi-forecast:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.008);
   border-color: var(--accent);
+  box-shadow: 0 18px 34px -26px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.block-stats > div {
+  transition: transform 0.22s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.block-stats > div:hover {
+  transform: translateY(-3px) scale(1.02);
 }
 .target-icon {
   animation: floaty 4s ease-in-out infinite;
@@ -1022,82 +1315,117 @@ select:focus {
 
 /* ---------- Settings ---------- */
 .settings-card {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.24s var(--ease-fluid), box-shadow 0.28s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .settings-card:hover {
+  transform: translateY(-3px);
   border-color: var(--line-strong);
+  box-shadow: 0 26px 52px -34px rgba(22, 29, 24, 0.38);
 }
 .theme-tile {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s var(--ease-pop), box-shadow 0.24s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .theme-tile:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 10px 20px -16px rgba(22, 29, 24, 0.4);
+  --lift: -4px;
+  --zoom: 1.05;
+  transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px)) scale(var(--zoom, 1));
+  box-shadow: 0 14px 24px -16px rgba(22, 29, 24, 0.42);
+}
+.theme-tile:active {
+  --lift: -1px;
+  --zoom: 0.97;
+  transition-duration: 0.1s;
 }
 .theme-tile.is-active {
   animation: segmentPop 0.28s var(--ease-spring);
 }
 .theme-tile:hover svg {
-  animation: iconBounce 0.7s var(--ease-spring);
+  animation: iconBounce 0.55s var(--ease-pop);
 }
 .group-row {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .group-row:hover {
   background: var(--card);
+  transform: translateX(2px);
 }
 .weight-stepper button {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .weight-stepper button:hover:not(:disabled) {
-  transform: scale(1.16) rotate(4deg);
+  transform: scale(1.2) rotate(8deg);
+}
+.weight-stepper button:active:not(:disabled) {
+  transform: scale(0.88) rotate(-4deg);
 }
 .profile-editor .avatar {
   animation: floaty 6s ease-in-out infinite;
 }
 .account-card .avatar {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.28s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .account-card:hover .avatar {
-  transform: rotate(-8deg) scale(1.08);
+  transform: rotate(-12deg) scale(1.12);
 }
 .data-actions .btn {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .data-actions .btn:hover:not(:disabled) {
-  transform: translateY(-2px) translateX(2px);
+  transform: translateY(-2px) translateX(3px) scale(1.02);
 }
 
 /* ---------- Modals, confirm, point picker ---------- */
+@keyframes liquidModalIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 72px, 0) scale(0.76) rotate(-2.2deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -17px, 0) scale(1.042) rotate(0.8deg);
+  }
+  75% {
+    transform: translate3d(0, 6px, 0) scale(0.985) rotate(-0.3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
 .modal-backdrop {
   animation: backdropIn 0.18s ease both;
 }
 .modal-panel {
-  animation: modalBounceIn 0.32s var(--ease-out-expo) both;
+  animation: liquidModalIn 0.52s var(--ease-fluid) both;
 }
 .modal-head .icon-btn:hover {
-  transform: rotate(90deg) scale(1.08);
+  transform: rotate(90deg) scale(1.12);
 }
 .confirm-icon,
 .confirm-icon.is-danger {
   animation: confirmWobble 0.42s var(--ease-spring) 0ms backwards;
 }
 .point-btn {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-pop), box-shadow 0.22s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .point-btn:hover {
-  transform: translateY(-3px) scale(1.09) rotate(-1deg);
-  box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--tone-strong) 65%, transparent);
+  transform: translateY(-4px) scale(1.12) rotate(-2deg);
+  box-shadow: 0 12px 20px -12px color-mix(in srgb, var(--tone-strong) 65%, transparent);
+}
+.point-btn:active {
+  transform: scale(0.9);
 }
 .point-btn.is-selected {
-  animation: pointSelect 0.34s var(--ease-spring);
+  animation: pointSelect 0.36s var(--ease-spring);
 }
 @keyframes pointSelect {
   0% {
-    transform: scale(0.86);
+    transform: scale(0.82) rotate(-3deg);
   }
   55% {
-    transform: scale(1.16) rotate(-2deg);
+    transform: scale(1.2) rotate(3deg);
   }
   100% {
     transform: scale(1);
@@ -1105,44 +1433,98 @@ select:focus {
 }
 
 /* ---------- Drawer ---------- */
+@keyframes liquidDrawerIn {
+  0% {
+    opacity: 0.15;
+    transform: translate3d(140px, 0, 0) scale(0.9) rotate(0.8deg);
+  }
+  56% {
+    opacity: 1;
+    transform: translate3d(-16px, 0, 0) scale(1.014) rotate(-0.2deg);
+  }
+  80% {
+    transform: translate3d(5px, 0, 0) scale(0.997);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
 .drawer-backdrop {
   animation: backdropIn 0.18s ease both;
 }
 .drawer {
-  animation: drawerSpringIn 0.32s var(--ease-out-expo) both;
+  animation: liquidDrawerIn 0.54s var(--ease-fluid) both;
 }
 .hy-tabs button {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.2s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .hy-tabs button:hover {
-  transform: translateY(-2px) scale(1.03);
+  transform: translateY(-3px) scale(1.05);
 }
 .hy-tabs button.is-active {
   animation: segmentPop 0.28s var(--ease-spring);
 }
 .entry-row {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  --entry-i: 5;
+  transition: transform 0.22s var(--ease-fluid), box-shadow 0.24s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  animation: entryIn 0.42s var(--ease-fluid) backwards;
+  animation-delay: calc(var(--entry-i) * 26ms + 40ms);
+}
+.entry-row:nth-child(1) {
+  --entry-i: 0;
+}
+.entry-row:nth-child(2) {
+  --entry-i: 1;
+}
+.entry-row:nth-child(3) {
+  --entry-i: 2;
+}
+.entry-row:nth-child(4) {
+  --entry-i: 3;
+}
+.entry-row:nth-child(5) {
+  --entry-i: 4;
+}
+.entry-row:nth-child(6) {
+  --entry-i: 5;
 }
 .entry-row:hover {
-  transform: translateX(-5px) scale(1.015);
-  box-shadow: 0 12px 24px -20px rgba(22, 29, 24, 0.4);
+  transform: translateX(-6px) scale(1.022);
+  box-shadow: 0 14px 26px -20px rgba(22, 29, 24, 0.42);
 }
 .entry-points {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.26s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .entry-row:hover .entry-points {
-  transform: scale(1.12) rotate(-5deg);
+  transform: scale(1.16) rotate(-6deg);
+}
+.drawer-summary {
+  transition: transform 0.22s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.drawer-summary:hover {
+  transform: translateY(-2px);
 }
 
 /* ---------- Toast ---------- */
 .toast {
-  animation: toastBounceIn 0.36s var(--ease-out-expo) both;
+  animation: toastBounceIn 0.5s var(--ease-fluid) both;
+  overflow: hidden;
+}
+.toast::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.26) 50%, transparent 65%);
+  transform: translateX(-130%) skewX(-16deg);
+  animation: sheenSweep 1.1s ease-out 0.15s 1;
 }
 .toast > svg {
   animation: iconPop 0.36s var(--ease-spring) 0.08s backwards;
 }
 .toast button {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.2s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .toast button:hover {
   transform: rotate(90deg) scale(1.15);
@@ -1154,16 +1536,19 @@ select:focus {
   overflow: hidden;
 }
 .onboarding-card {
-  animation: onboardingCardIn 0.38s var(--ease-out-expo) backwards;
+  animation: onboardingCardIn 0.42s var(--ease-fluid) backwards;
 }
 @keyframes onboardingCardIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 32px, 0) scale(0.96);
+    transform: translate3d(0, 64px, 0) scale(0.87) rotate(-1.4deg);
   }
-  70% {
+  60% {
     opacity: 1;
-    transform: translate3d(0, -4px, 0) scale(1.006);
+    transform: translate3d(0, -14px, 0) scale(1.024) rotate(0.5deg);
+  }
+  82% {
+    transform: translate3d(0, 4px, 0) scale(0.994);
   }
   100% {
     opacity: 1;
@@ -1279,6 +1664,7 @@ select:focus {
   background-size: 86px 86px, 132px 132px;
   background-position: 0 0, 30px 40px;
   opacity: 0.32;
+  animation: starDrift 20s ease-in-out infinite alternate;
 }
 
 /* Konfetti & Ringe */
@@ -1294,49 +1680,70 @@ select:focus {
   animation: slideUpFade 0.34s var(--ease-out-expo) 30ms backwards;
 }
 .topbar-add svg {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.28s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .topbar-add:hover svg {
-  transform: rotate(90deg) scale(1.12);
+  transform: rotate(90deg) scale(1.18);
 }
-.subject-card::after {
+/* Lichtschein unter dem Zeiger: folgt der Maus auf Karten und Kacheln.
+   Die Karten stehen in TILT_SELECTOR in motion.tsx. Der Schein wird nur
+   über transform bewegt, nie über Layout-Eigenschaften. */
+.subject-card::after,
+.tool-card::after,
+.theme-tile::after {
   content: '';
   position: absolute;
-  width: 170px;
-  height: 170px;
-  top: -90px;
-  right: -80px;
+  left: 0;
+  top: 0;
+  width: 240px;
+  height: 240px;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, color-mix(in srgb, var(--subject) 34%, transparent), transparent 68%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--subject, var(--accent)) 34%, transparent),
+    transparent 68%
+  );
   opacity: 0;
-  transform: scale(0.5);
-  transition: opacity 0.25s ease, transform 0.3s var(--ease-out-expo);
+  transform: translate3d(var(--glow-x, 240px), var(--glow-y, 40px), 0) translate(-50%, -50%) scale(0.45);
+  transition: opacity 0.28s ease;
 }
-.subject-card:hover::after {
+.theme-tile::after {
+  --glow-x: 70px;
+  --glow-y: 14px;
+}
+.subject-card:hover::after,
+.tool-card:hover::after,
+.theme-tile:hover::after {
   opacity: 1;
-  transform: scale(1.15);
+  transform: translate3d(var(--glow-x, 240px), var(--glow-y, 40px), 0) translate(-50%, -50%) scale(1.15);
 }
 .choice-chip {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .choice-chip:hover {
-  transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 8px 16px -14px rgba(22, 29, 24, 0.45);
+  transform: translateY(-3px) scale(1.07) rotate(-1deg);
+  box-shadow: 0 10px 18px -14px rgba(22, 29, 24, 0.45);
 }
 .choice-chip.is-active {
   animation: segmentPop 0.28s var(--ease-spring);
 }
 .template-tile,
 .icon-option {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.22s var(--ease-pop), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .template-tile:hover {
-  transform: translateY(-2px) scale(1.025);
-  box-shadow: 0 8px 16px -14px rgba(22, 29, 24, 0.4);
+  transform: translateY(-3px) scale(1.04) rotate(-0.6deg);
+  box-shadow: 0 10px 18px -14px rgba(22, 29, 24, 0.42);
 }
 .icon-option:hover {
-  transform: translateY(-2px) rotate(-4deg) scale(1.1);
+  transform: translateY(-3px) rotate(-8deg) scale(1.14);
+}
+.color-dot {
+  transition: transform 0.22s var(--ease-pop);
+}
+.color-dot:hover {
+  transform: scale(1.2);
 }
 .color-dot.is-active {
   animation: pointSelect 0.32s var(--ease-spring);
@@ -1346,30 +1753,30 @@ select:focus {
 }
 .local-callout {
   animation: slideUpFade 0.4s var(--ease-out-expo) 80ms backwards;
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.24s var(--ease-fluid), box-shadow 0.24s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .local-callout:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: var(--line-strong);
-  box-shadow: 0 14px 26px -22px rgba(22, 29, 24, 0.45);
+  box-shadow: 0 16px 28px -22px rgba(22, 29, 24, 0.45);
 }
 .local-callout-icon {
   animation: floaty 6s ease-in-out infinite;
   will-change: transform;
 }
 .account-card {
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.24s var(--ease-fluid), box-shadow 0.26s var(--ease-fluid), opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .account-card:hover {
-  transform: translateY(-2px) scale(1.008);
+  transform: translateY(-3px) scale(1.012);
   border-color: var(--line-strong);
-  box-shadow: 0 16px 28px -24px rgba(22, 29, 24, 0.42);
+  box-shadow: 0 18px 30px -24px rgba(22, 29, 24, 0.44);
 }
 .filter-chip:hover {
-  transform: translateY(-2px) rotate(-1.5deg) scale(1.03);
+  transform: translateY(-3px) rotate(-2deg) scale(1.05);
 }
 .filter-chip:active {
-  transform: scale(0.93);
+  transform: scale(0.9);
 }
 .filter-chip.is-active {
   animation: segmentPop 0.28s var(--ease-spring);
@@ -1423,7 +1830,11 @@ canvas.celebration-burst {
     transform: translateY(-3px);
   }
   .subject-card:hover {
-    transform: translateY(-3px) scale(1.01);
+    --lift: -3px;
+    --zoom: 1.012;
+  }
+  .tool-card:hover {
+    --lift: -3px;
   }
 }
 @media (max-width: 640px) {
@@ -1433,16 +1844,634 @@ canvas.celebration-burst {
   @keyframes modalSheetIn {
     0% {
       opacity: 0;
-      transform: translateY(70px) scale(0.96);
+      transform: translateY(130px) scale(0.86);
     }
-    70% {
+    64% {
       opacity: 1;
-      transform: translateY(-8px) scale(1.01);
+      transform: translateY(-16px) scale(1.03);
+    }
+    84% {
+      transform: translateY(4px) scale(0.995);
     }
     100% {
       opacity: 1;
       transform: none;
     }
+  }
+}
+
+/* ============================================================
+   Liquid Glass – transluzente Flächen, Lichtkanten, Fluss
+   ============================================================ */
+
+/* Farbige Lichtinseln hinter dem Glas. Statisch, nur Gradienten. */
+.app-shell::before {
+  opacity: 0.78;
+  background:
+    radial-gradient(38% 34% at 10% 14%, color-mix(in srgb, var(--accent) 44%, transparent) 0, transparent 72%),
+    radial-gradient(34% 38% at 90% 8%, color-mix(in srgb, #5eead4 30%, transparent) 0, transparent 72%),
+    radial-gradient(42% 40% at 82% 88%, color-mix(in srgb, #a78bfa 20%, transparent) 0, transparent 74%),
+    radial-gradient(36% 36% at 32% 90%, color-mix(in srgb, var(--tone-good-strong) 24%, transparent) 0, transparent 72%);
+}
+
+/* Glaskarten: Farbe und Lichtkanten statt Backdrop-Filter, damit das Scrollen
+   mit 60 Bildern pro Sekunde läuft. Der Filter bleibt den festen Leisten und
+   den Überlagerungen vorbehalten. */
+.card {
+  background:
+    radial-gradient(120% 90% at 12% 0%, var(--glass-tint) 0%, transparent 58%),
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 68%, transparent) 0%, var(--glass-bg) 100%);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow);
+}
+.card.empty-card {
+  border-style: dashed;
+}
+
+/* Leuchtende Hero-Fläche mit zweitem, langsam fließendem Lichtfeld */
+.hero-card,
+.abi-hero-card {
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(255, 255, 255, 0.18), transparent 46%),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--hero-bg) 84%, transparent),
+      color-mix(in srgb, var(--hero-bg-2) 78%, transparent)
+    );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 32px 70px -34px rgba(8, 16, 11, 0.82);
+  /* Keine Unschärfe auf der großen Hero-Fläche: Neigung und Parallax laufen
+     sonst im Software-Renderer deutlich unter 60 Bildern pro Sekunde. */
+}
+.hero-card:hover,
+.abi-hero-card:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 36px 80px -34px rgba(10, 20, 14, 0.85);
+}
+.hero-card::after,
+.abi-hero-card::after {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.hero-card::before,
+.abi-hero-card::before {
+  content: '';
+  position: absolute;
+  left: -140px;
+  bottom: -190px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.26) 0%, rgba(94, 234, 212, 0) 68%);
+  animation: liquidDrift 17s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+@keyframes liquidDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(70px, -40px, 0) scale(1.16);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(140px, -10px, 0) scale(0.92);
+    opacity: 0.7;
+  }
+}
+
+/* Schwebende Glasleisten */
+.sidebar {
+  background:
+    radial-gradient(120% 50% at 0% 0%, rgba(203, 243, 106, 0.1), transparent 60%),
+    color-mix(in srgb, var(--sidebar-bg) 76%, transparent);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.04), 20px 0 50px -34px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
+}
+.topbar {
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  border-bottom: 1px solid var(--glass-line);
+  box-shadow: inset 0 -1px 0 var(--glass-edge), 0 12px 30px -24px rgba(9, 14, 11, 0.45);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+}
+.hy-switcher {
+  background: color-mix(in srgb, var(--surface) 54%, transparent);
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-gloss), 0 0 0 1px var(--glass-edge);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+.hy-switcher button.is-active {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 90%, white), var(--ink));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 14px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* Überlagerungen: Milchglas mit klarer Kante. Bewusst ohne Unschärfe:
+   Die Seite dahinter bleibt ruhig, und Animationen kosten keine Neuberechnung. */
+.modal-backdrop,
+.drawer-backdrop {
+  background: color-mix(in srgb, #07100b 50%, transparent);
+}
+.modal-panel,
+.drawer {
+  background:
+    radial-gradient(120% 75% at 0% 0%, var(--glass-gloss) 0%, transparent 42%),
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 94%, transparent), color-mix(in srgb, var(--card) 88%, transparent));
+  box-shadow: inset 0 1px 0 var(--glass-gloss), 0 0 0 1px var(--glass-edge), var(--shadow-pop);
+}
+.modal-panel {
+  border: 1px solid var(--glass-line);
+}
+.modal-head {
+  border-bottom-color: color-mix(in srgb, var(--line) 60%, transparent);
+  background: color-mix(in srgb, var(--card) 28%, transparent);
+}
+.modal-foot {
+  border-top-color: color-mix(in srgb, var(--line) 60%, transparent);
+  background: color-mix(in srgb, var(--surface) 42%, transparent);
+}
+.drawer {
+  border-left: 1px solid var(--glass-line);
+}
+.drawer-head {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--subject) 12%, transparent),
+    transparent
+  );
+  border-bottom-color: color-mix(in srgb, var(--line) 60%, transparent);
+}
+.drawer-foot {
+  background: color-mix(in srgb, var(--surface) 42%, transparent);
+  border-top-color: color-mix(in srgb, var(--line) 60%, transparent);
+}
+.toast {
+  background: color-mix(in srgb, var(--ink) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bg) 22%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow-pop);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+}
+
+/* Onboarding- und Statuskarten */
+.onboarding-card,
+.cloud-state-card {
+  background:
+    radial-gradient(120% 80% at 0% 0%, var(--glass-gloss) 0%, transparent 45%),
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 80%, transparent), var(--glass-bg-strong));
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-gloss), 0 0 0 1px var(--glass-edge),
+    0 34px 90px -44px rgba(10, 20, 14, 0.55);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+}
+
+/* Glänzende Bedienelemente auf dem Glas */
+.brand-mark,
+.avatar {
+  background: linear-gradient(160deg, var(--accent-2), var(--accent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.btn-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 88%, white), var(--ink));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 18px -12px rgba(0, 0, 0, 0.5);
+}
+.btn-primary:hover {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 80%, white), color-mix(in srgb, var(--ink) 88%, var(--bg)));
+}
+.btn-soft,
+.btn-ghost,
+.icon-btn,
+.filter-chip,
+.theme-tile,
+.choice-chip,
+.template-tile,
+.hy-tabs button,
+.course-chip,
+.entry-row,
+.exam-row,
+.group-list,
+.group-row,
+.course-list,
+.profile-editor,
+.account-card,
+.table-footer,
+.drawer-summary,
+.abi-controls,
+.calc-result,
+.goal-field,
+.abi-mini-forecast,
+.block-stats > div {
+  background-color: color-mix(in srgb, var(--surface) 58%, transparent);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.segmented,
+.weight-stepper {
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-gloss);
+}
+.segmented button.is-active {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 94%, white), var(--card));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--line);
+}
+.filter-chip.is-active,
+.choice-chip.is-active,
+.theme-tile.is-active,
+.hy-tabs button.is-active {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 88%, white), var(--ink));
+  border-color: transparent;
+  color: var(--bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 18px -12px rgba(0, 0, 0, 0.45);
+}
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='search'],
+input[type='date'],
+.exam-field select,
+.goal-field select,
+select {
+  background-color: color-mix(in srgb, var(--surface) 68%, transparent);
+  border-color: var(--glass-line);
+}
+input:hover,
+select:hover {
+  border-color: var(--line-strong);
+}
+input:focus,
+select:focus {
+  background-color: color-mix(in srgb, var(--card) 86%, transparent);
+  border-color: var(--ink-2);
+}
+/* Der Gruppenname bleibt in der Zeile unsichtbar, bis man ihn bearbeitet. */
+.group-row .group-name-input:not(:hover):not(:focus) {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+@media (max-width: 1080px) {
+  .sidebar {
+    border-right: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: color-mix(in srgb, var(--sidebar-bg) 82%, transparent);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-bg: rgba(255, 253, 247, 0.94);
+    --glass-bg-strong: rgba(255, 253, 247, 0.97);
+  }
+  [data-theme='dark'] {
+    --glass-bg: rgba(20, 28, 22, 0.95);
+    --glass-bg-strong: rgba(17, 24, 19, 0.97);
+  }
+  .card {
+    background: var(--glass-bg);
+  }
+  .hero-card,
+  .abi-hero-card {
+    background: linear-gradient(145deg, var(--hero-bg), var(--hero-bg-2));
+  }
+}
+
+/* ============================================================
+   Spectacle 2.0 – Tiefe, Lichtschein, Magnete und Ripples
+   Nur transform und opacity, keine Dauer-Loops auf großen Flächen.
+   ============================================================ */
+
+/* Weicher Lichteinfall beim Start */
+.app-shell::before {
+  animation: auroraIn 1.1s ease-out both;
+}
+@keyframes auroraIn {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 0.78;
+    transform: none;
+  }
+}
+
+/* Titel klappen mit Federung ein */
+@keyframes titlePopIn {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 22px, 0) rotateX(-46deg) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, -5px, 0) rotateX(8deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-header h1 {
+  transform-origin: 50% 100%;
+  animation: titlePopIn 0.54s var(--ease-fluid) 20ms backwards;
+}
+.page-header p {
+  animation: slideUpFade 0.4s var(--ease-out-expo) 110ms backwards;
+}
+
+/* Hero: 3D-Neigung, Inhalt schwebt parallax mit */
+.hero-card:hover,
+.abi-hero-card:hover {
+  transform: perspective(1500px) rotateX(calc(var(--tilt-x, 0deg) * 0.42))
+    rotateY(calc(var(--tilt-y, 0deg) * 0.42)) translateY(-4px) scale(1.008);
+}
+.hero-content,
+.hero-bars,
+.abi-hero-main {
+  transition: transform 0.28s var(--ease-fluid);
+}
+.hero-card:hover .hero-content {
+  transform: translate3d(calc(var(--tilt-nx, 0) * 8px), calc(var(--tilt-ny, 0) * 5px), 0);
+}
+.hero-card:hover .hero-bars {
+  transform: translate3d(calc(var(--tilt-nx, 0) * -11px), calc(var(--tilt-ny, 0) * -7px), 0);
+}
+.abi-hero-card:hover .abi-hero-main {
+  transform: translate3d(calc(var(--tilt-nx, 0) * 7px), calc(var(--tilt-ny, 0) * 5px), 0);
+}
+.hero-card:hover .hero-number {
+  transform: translate3d(calc(var(--tilt-nx, 0) * 5px), calc(-4px + var(--tilt-ny, 0) * 3px), 0) scale(1.045);
+}
+.hero-card:hover .hero-grade {
+  transform: translate3d(calc(var(--tilt-nx, 0) * 4px), calc(var(--tilt-ny, 0) * 3px), 0) rotate(-4deg) scale(1.1);
+}
+.hero-card:hover .hero-delta {
+  transform: translate3d(calc(var(--tilt-nx, 0) * 3px), calc(var(--tilt-ny, 0) * 2px), 0) scale(1.06);
+}
+.hero-bars .hero-bar-col:nth-child(1) .hero-bar-fill {
+  animation-delay: 70ms;
+}
+.hero-bars .hero-bar-col:nth-child(2) .hero-bar-fill {
+  animation-delay: 140ms;
+}
+.hero-bars .hero-bar-col:nth-child(3) .hero-bar-fill {
+  animation-delay: 210ms;
+}
+.hero-bars .hero-bar-col:nth-child(4) .hero-bar-fill {
+  animation-delay: 280ms;
+}
+.hero-card:hover .hero-bar-col.is-active .hero-bar-fill {
+  box-shadow: 0 0 30px rgba(203, 243, 106, 0.62);
+}
+
+/* Große Karten: sanfte Neigung, Lichtschein unter dem Zeiger, Glanzzug */
+.abi-mini,
+.rail-card,
+.settings-card,
+.abi-card,
+.abi-checks-card,
+.table-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s var(--ease-fluid), box-shadow 0.28s var(--ease-fluid),
+    opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.abi-mini:hover,
+.rail-card:hover,
+.settings-card:hover,
+.abi-card:hover,
+.abi-checks-card:hover,
+.table-card:hover {
+  transform: perspective(1400px) rotateX(calc(var(--tilt-x, 0deg) * 0.42))
+    rotateY(calc(var(--tilt-y, 0deg) * 0.42)) translateY(-4px) scale(1.006);
+}
+.abi-mini::after,
+.rail-card::after,
+.settings-card::after,
+.abi-card::after,
+.abi-checks-card::after,
+.table-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 26%, transparent),
+    transparent 68%
+  );
+  opacity: 0;
+  transform: translate3d(var(--glow-x, 280px), var(--glow-y, 40px), 0) translate(-50%, -50%) scale(0.45);
+  transition: opacity 0.28s ease;
+}
+.abi-mini:hover::after,
+.rail-card:hover::after,
+.settings-card:hover::after,
+.abi-card:hover::after,
+.abi-checks-card:hover::after,
+.table-card:hover::after {
+  opacity: 1;
+  transform: translate3d(var(--glow-x, 280px), var(--glow-y, 40px), 0) translate(-50%, -50%) scale(1.15);
+}
+.abi-mini::before,
+.rail-card::before,
+.settings-card::before,
+.abi-card::before,
+.abi-checks-card::before,
+.table-card::before,
+.tool-card::before {
+  content: '';
+  position: absolute;
+  inset: -45% -35%;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.26) 50%, transparent 58%);
+  transform: translateX(-120%) skewX(-12deg);
+  opacity: 0;
+}
+.abi-mini:hover::before,
+.rail-card:hover::before,
+.settings-card:hover::before,
+.abi-card:hover::before,
+.abi-checks-card:hover::before,
+.table-card:hover::before,
+.tool-card:hover::before {
+  animation: cardSheen 0.9s var(--ease-out-expo) 1;
+}
+@keyframes cardSheen {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120%) skewX(-12deg);
+    opacity: 0;
+  }
+}
+
+/* Inhalte auf Fächerkarten schweben mit dem Zeiger */
+.subject-card:hover .subject-icon {
+  transform: translate3d(calc(var(--tilt-nx, 0) * 6px), calc(var(--tilt-ny, 0) * 4px), 0) scale(1.22)
+    rotate(-10deg);
+}
+.subject-card:hover .sparkline {
+  transform: translate3d(calc(var(--tilt-nx, 0) * 7px), calc(var(--tilt-ny, 0) * 5px - 2px), 0)
+    scale(1.1);
+}
+.subject-card:hover .score-num {
+  transform: translate3d(calc(var(--tilt-nx, 0) * 4px), calc(var(--tilt-ny, 0) * 3px), 0) scale(1.1);
+}
+
+/* Magnetische Schaltflächen folgen dem Zeiger leicht */
+.btn:hover:not(:disabled) {
+  transform: translate3d(var(--mag-x, 0px), calc(-3px + var(--mag-y, 0px)), 0) scale(1.04);
+  box-shadow: 0 16px 32px -16px color-mix(in srgb, var(--ink) 72%, transparent);
+}
+.btn:active:not(:disabled) {
+  transform: translate3d(var(--mag-x, 0px), calc(1px + var(--mag-y, 0px)), 0) scale(0.93);
+}
+.icon-btn:hover {
+  transform: translate3d(var(--mag-x, 0px), calc(-3px + var(--mag-y, 0px)), 0) scale(1.14)
+    rotate(-8deg);
+  box-shadow: 0 14px 26px -14px color-mix(in srgb, var(--ink) 65%, transparent);
+}
+.icon-btn:active {
+  transform: scale(0.88);
+}
+.icon-btn-danger:hover {
+  transform: translate3d(var(--mag-x, 0px), calc(-3px + var(--mag-y, 0px)), 0) scale(1.16)
+    rotate(-10deg);
+}
+
+/* Zeilen und Kennzahlen reagieren stärker */
+.subjects-table tbody tr:hover {
+  transform: translateX(4px);
+}
+.grade-table tbody tr:hover {
+  transform: translateX(6px) scale(1.006);
+}
+.abi-stat strong,
+.block-stats strong {
+  transition: transform 0.24s var(--ease-pop);
+}
+.abi-stat:hover strong {
+  transform: scale(1.1) translateY(-1px);
+}
+.block-stats > div:hover strong {
+  transform: scale(1.09);
+}
+
+/* Eingabefelder federn beim Fokus */
+@keyframes fieldFocus {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  55% {
+    transform: translateY(-2px) scale(1.012);
+  }
+  100% {
+    transform: translateY(-1px) scale(1);
+  }
+}
+input:focus,
+select:focus {
+  animation: fieldFocus 0.34s var(--ease-pop);
+}
+
+/* Kleine Dauer-Tupfer nur auf winzigen Flächen */
+@keyframes brandDot {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4) rotate(18deg);
+    opacity: 0.65;
+  }
+}
+.brand-dot {
+  display: inline-block;
+  animation: brandDot 3.4s ease-in-out infinite;
+}
+@keyframes tagWiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  45% {
+    transform: rotate(-7deg) scale(1.1);
+  }
+  60% {
+    transform: rotate(5deg) scale(1.04);
+  }
+}
+.nav-tag {
+  animation: tagWiggle 3.6s ease-in-out infinite;
+}
+
+/* Ripple und Ring am Zeiger für Schaltflächen, Chips, Kacheln, Navigation */
+.fx-host {
+  position: relative;
+  overflow: hidden;
+}
+.click-ripple,
+.click-ring {
+  position: absolute;
+  left: var(--fx-x, 50%);
+  top: var(--fx-y, 50%);
+  pointer-events: none;
+  z-index: 3;
+  border-radius: 50%;
+}
+.click-ripple {
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 38%, transparent) 0%, transparent 68%);
+  opacity: 0;
+  animation: fxRipple 0.62s var(--ease-out-expo) forwards;
+}
+.click-ring {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px solid currentColor;
+  opacity: 0;
+  animation: fxRing 0.5s var(--ease-out-expo) forwards;
+}
+@keyframes fxRipple {
+  0% {
+    transform: scale(0.1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+@keyframes fxRing {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.7);
+    opacity: 0;
   }
 }
 
@@ -1463,6 +2492,7 @@ canvas.celebration-burst {
   /* Keine Hover-, Fokus- oder Druck-Ruckler: Transformationen bleiben aus. */
   .brand:hover .brand-mark,
   .nav-item:hover,
+  .nav-item:active,
   .nav-item:hover svg,
   .profile-card:hover,
   .profile-card:hover .avatar,
@@ -1484,29 +2514,59 @@ canvas.celebration-burst {
   .filter-chip:hover,
   .filter-chip:active,
   .grade-table tbody tr:hover,
+  .hero-card:hover .hero-number,
+  .hero-card:hover .hero-grade,
+  .hero-card:hover .hero-delta,
+  .hero-card:hover .hero-bar-col,
+  .hero-card:hover .hero-bar-col.is-active,
+  .trend-card:hover .trend-dot,
+  .focus-item:hover,
+  .focus-item:hover .subject-chip,
   .tool-card:hover,
+  .tool-card:active,
   .converter-result:hover,
   .calc-result:hover,
   .abi-mini:hover,
   .abi-mini-forecast:hover,
   .abi-stat:hover,
   .abi-forecast:hover,
+  .abi-card:hover,
+  .abi-checks-card:hover,
+  .check-row:hover,
+  .check-row:hover .check-icon,
+  .block-stats > div:hover,
   .subject-card:hover,
+  .subject-card:active,
   .subject-card:hover .subject-icon,
   .subject-card:hover .subject-add,
   .subject-card:hover .sparkline,
+  .subject-card:hover .sparkline-dot,
   .subject-card:hover .score-num,
-  .subject-card:hover::after,
+  .subject-card:hover .grade-pill,
+  .subjects-table tbody tr:hover .row-chev,
+  .subjects-table tbody tr:hover .subject-icon,
+  .subjects-table tbody tr:hover .point-chip,
+  .subjects-table tbody tr:hover .grade-pill,
   .exam-row:hover,
+  .exam-row:hover .exam-role,
   .course-row:hover,
+  .course-row:hover .subject-chip,
   .course-chip:hover,
+  .course-chip:active,
+  .settings-card:hover,
   .theme-tile:hover,
+  .theme-tile:active,
+  .group-row:hover,
   .weight-stepper button:hover:not(:disabled),
+  .weight-stepper button:active:not(:disabled),
   .account-card:hover,
   .account-card:hover .avatar,
   .data-actions .btn:hover:not(:disabled),
+  .color-dot:hover,
+  .drawer-summary:hover,
   .modal-head .icon-btn:hover,
   .point-btn:hover,
+  .point-btn:active,
   .hy-tabs button:hover,
   .entry-row:hover,
   .entry-row:hover .entry-points,
@@ -1514,13 +2574,37 @@ canvas.celebration-burst {
   .choice-chip:hover,
   .template-tile:hover,
   .icon-option:hover,
-  .local-callout:hover {
+  .local-callout:hover,
+  .hero-card:hover,
+  .abi-hero-card:hover,
+  .hero-card:hover .hero-content,
+  .hero-card:hover .hero-bars,
+  .abi-hero-card:hover .abi-hero-main,
+  .rail-card:hover,
+  .table-card:hover,
+  .subjects-table tbody tr:hover,
+  .abi-stat:hover strong,
+  .block-stats > div:hover strong {
     transform: none !important;
   }
   .celebration-burst,
+  .click-ripple,
+  .click-ring,
   .onboarding-intro::before,
   body.theme-pulse::after,
-  .scroll-progress {
+  .scroll-progress,
+  .subject-card::after,
+  .tool-card::after,
+  .theme-tile::after,
+  .abi-mini::after,
+  .rail-card::after,
+  .settings-card::after,
+  .abi-card::after,
+  .abi-checks-card::after,
+  .table-card::after,
+  .hero-bar-col.is-active .hero-bar-fill::after,
+  .progress > span::after,
+  .toast::after {
     display: none !important;
   }
 }
@@ -1530,6 +2614,22 @@ canvas.celebration-burst {
   *::after {
     animation: none !important;
     transition: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .card {
+    background: var(--card) !important;
+    border-color: var(--line) !important;
+    box-shadow: none !important;
+  }
+  .hero-card,
+  .abi-hero-card {
+    background: linear-gradient(145deg, #16211a 0%, #1f2f24 100%) !important;
+    box-shadow: none !important;
+  }
+  .hero-card::before,
+  .abi-hero-card::before {
+    display: none !important;
   }
   .sparkline-line,
   .sparkline-dot,
@@ -1549,7 +2649,13 @@ canvas.celebration-burst {
   .scroll-progress,
   .celebration-burst,
   .onboarding-intro::before,
-  body.theme-pulse::after {
+  body.theme-pulse::after,
+  .subject-card::after,
+  .tool-card::after,
+  .theme-tile::after,
+  .hero-bar-col.is-active .hero-bar-fill::after,
+  .progress > span::after,
+  .toast::after {
     display: none !important;
   }
 }

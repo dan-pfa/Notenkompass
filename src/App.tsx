@@ -49,7 +49,7 @@ import { Onboarding } from './components/Onboarding';
 import { Sidebar } from './components/Sidebar';
 import { Topbar } from './components/Topbar';
 import { ConfirmDialog, Toast } from './components/ui';
-import { CelebrationBurst, ScrollProgress } from './components/motion';
+import { CelebrationBurst, ClickFX, PointerFX, ScrollProgress } from './components/motion';
 import { GradeEntryModal, type GradeDraft } from './components/GradeEntryModal';
 import { SubjectModal, type SubjectDraft } from './components/SubjectModal';
 import { SubjectDrawer } from './components/SubjectDrawer';
@@ -1022,6 +1022,8 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <PointerFX />
+      <ClickFX />
       <ScrollProgress />
       <Sidebar data={data} page={page} signedIn={Boolean(session)} onNavigate={navigate} />
       <div className="app-main">

@@ -187,26 +187,26 @@ export function CelebrationBurst({ trigger }: { trigger: number }) {
       '#cbf36a';
     const centerX = width / 2;
     const centerY = height * 0.44;
-    const count = 42;
+    const count = 68;
 
     const pieces: Piece[] = Array.from({ length: count }, (_, index) => {
       const angle = (Math.PI * 2 * index) / count + ((index % 5) - 2) * 0.06;
-      const distance = 130 + ((index * 47) % 190);
+      const distance = 150 + ((index * 53) % 240);
       return {
         dx: Math.cos(angle) * distance,
-        dy: Math.sin(angle) * distance - 50,
+        dy: Math.sin(angle) * distance - 60,
         rot: ((index * 83) % 900) - 450,
         delay: (index % 9) * 14,
-        dur: 880 + (index % 8) * 85,
+        dur: 900 + (index % 8) * 95,
         color: CONFETTI_COLORS[index % CONFETTI_COLORS.length],
-        size: 6 + (index % 5) * 2.2,
+        size: 6 + (index % 5) * 2.4,
         round: index % 4 === 0,
-        star: index % 7 === 0,
+        star: index % 5 === 0,
       };
     });
 
     const start = performance.now();
-    const total = 2100;
+    const total = 2500;
     let finished = false;
     const onVisibility = () => {
       if (!hiddenTab() || finished) return;
@@ -233,16 +233,16 @@ export function CelebrationBurst({ trigger }: { trigger: number }) {
       const elapsed = now - start;
       context.clearRect(0, 0, width, height);
 
-      // Zwei Ringe, die sich nach außen öffnen.
-      for (let ring = 0; ring < 2; ring += 1) {
-        const progress = (elapsed - ring * 130) / 950;
+      // Drei Ringe, die sich nach außen öffnen.
+      for (let ring = 0; ring < 3; ring += 1) {
+        const progress = (elapsed - ring * 120) / 1000;
         if (progress <= 0 || progress >= 1) continue;
         const eased = 1 - Math.pow(1 - progress, 4);
         context.globalAlpha = Math.max(0, 1 - eased) * 0.9;
-        context.strokeStyle = ring === 0 ? accent : '#5eead4';
-        context.lineWidth = 3;
+        context.strokeStyle = ring === 0 ? accent : ring === 1 ? '#5eead4' : '#a78bfa';
+        context.lineWidth = 3 - ring * 0.4;
         context.beginPath();
-        context.arc(centerX, centerY, 65 * (0.25 + 3.35 * eased), 0, Math.PI * 2);
+        context.arc(centerX, centerY, 74 * (0.25 + 3.35 * eased), 0, Math.PI * 2);
         context.stroke();
       }
       context.globalAlpha = 1;
@@ -305,6 +305,226 @@ export function CelebrationBurst({ trigger }: { trigger: number }) {
   }, [trigger]);
 
   return <canvas ref={canvasRef} className="celebration-burst" aria-hidden="true" />;
+}
+
+/** Karten, die sich unter dem Zeiger neigen, und Schaltflächen, die magnetisch folgen. */
+const TILT_SELECTOR = [
+  '.subject-card',
+  '.tool-card',
+  '.theme-tile',
+  '.hero-card',
+  '.abi-hero-card',
+  '.abi-mini',
+  '.rail-card',
+  '.settings-card',
+  '.abi-card',
+  '.abi-checks-card',
+  '.table-card',
+].join(', ');
+const MAGNET_SELECTOR = '.btn, .icon-btn';
+const TILT_MAX_X = 5;
+const TILT_MAX_Y = 7;
+const MAG_MAX = 4;
+const TILT_VARS = ['--tilt-x', '--tilt-y', '--tilt-nx', '--tilt-ny', '--glow-x', '--glow-y'];
+const MAG_VARS = ['--mag-x', '--mag-y'];
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
+}
+
+/** Neigt Karten unter dem Zeiger und zieht Schaltflächen leicht mit. Ein Bild pro Bewegung. */
+export function PointerFX() {
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let tilt: HTMLElement | null = null;
+    let magnet: HTMLElement | null = null;
+    let frame = 0;
+    let lastX = 0;
+    let lastY = 0;
+
+    const clearTilt = () => {
+      if (tilt) for (const name of TILT_VARS) tilt.style.removeProperty(name);
+      tilt = null;
+    };
+    const clearMagnet = () => {
+      if (magnet) for (const name of MAG_VARS) magnet.style.removeProperty(name);
+      magnet = null;
+    };
+    const reset = () => {
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      clearTilt();
+      clearMagnet();
+    };
+
+    const write = () => {
+      frame = 0;
+      if (tilt && (!tilt.isConnected || motionQuery.matches)) clearTilt();
+      if (magnet && (!magnet.isConnected || motionQuery.matches)) clearMagnet();
+      if (tilt) {
+        // Frisches Rechteck pro Bild: Neigen und Schein stimmen auch nach dem Scrollen.
+        const bounds = tilt.getBoundingClientRect();
+        if (bounds.width > 0 && bounds.height > 0) {
+          const px = clamp(lastX - bounds.left, 0, bounds.width);
+          const py = clamp(lastY - bounds.top, 0, bounds.height);
+          const nx = (px / bounds.width - 0.5) * 2;
+          const ny = (py / bounds.height - 0.5) * 2;
+          tilt.style.setProperty('--tilt-x', `${(-ny * TILT_MAX_X).toFixed(2)}deg`);
+          tilt.style.setProperty('--tilt-y', `${(nx * TILT_MAX_Y).toFixed(2)}deg`);
+          tilt.style.setProperty('--tilt-nx', nx.toFixed(3));
+          tilt.style.setProperty('--tilt-ny', ny.toFixed(3));
+          tilt.style.setProperty('--glow-x', `${px.toFixed(0)}px`);
+          tilt.style.setProperty('--glow-y', `${py.toFixed(0)}px`);
+        }
+      }
+      if (magnet) {
+        const bounds = magnet.getBoundingClientRect();
+        if (bounds.width > 0 && bounds.height > 0) {
+          const nx = clamp((lastX - bounds.left - bounds.width / 2) / (bounds.width / 2), -1, 1);
+          const ny = clamp((lastY - bounds.top - bounds.height / 2) / (bounds.height / 2), -1, 1);
+          magnet.style.setProperty('--mag-x', `${(nx * MAG_MAX).toFixed(2)}px`);
+          magnet.style.setProperty('--mag-y', `${(ny * MAG_MAX).toFixed(2)}px`);
+        }
+      }
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(write);
+    };
+
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' || motionQuery.matches) {
+        reset();
+        return;
+      }
+      const element = event.target instanceof Element ? event.target : null;
+      const nextTilt = element ? element.closest<HTMLElement>(TILT_SELECTOR) : null;
+      const nextMagnet = element ? element.closest<HTMLElement>(MAGNET_SELECTOR) : null;
+      if (nextTilt !== tilt) {
+        clearTilt();
+        tilt = nextTilt;
+      }
+      if (nextMagnet !== magnet) {
+        clearMagnet();
+        magnet = nextMagnet;
+      }
+      if (!tilt && !magnet) return;
+      lastX = event.clientX;
+      lastY = event.clientY;
+      schedule();
+    };
+
+    const onViewportChange = () => {
+      if (tilt || magnet) schedule();
+    };
+    const onMotionChange = () => {
+      if (motionQuery.matches) reset();
+    };
+    const onLeave = () => reset();
+
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('scroll', onViewportChange, { passive: true, capture: true });
+    window.addEventListener('resize', onViewportChange);
+    window.addEventListener('blur', onLeave);
+    document.documentElement.addEventListener('pointerleave', onLeave);
+    motionQuery.addEventListener('change', onMotionChange);
+    return () => {
+      reset();
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', onViewportChange, { capture: true });
+      window.removeEventListener('resize', onViewportChange);
+      window.removeEventListener('blur', onLeave);
+      document.documentElement.removeEventListener('pointerleave', onLeave);
+      motionQuery.removeEventListener('change', onMotionChange);
+    };
+  }, []);
+
+  return null;
+}
+
+/** Ripple und Ring am Zeiger für Schaltflächen, Chips, Kacheln und Navigation. */
+const CLICK_SELECTOR = [
+  '.btn',
+  '.icon-btn',
+  '.link-btn',
+  '.filter-chip',
+  '.course-chip',
+  '.point-btn',
+  '.choice-chip',
+  '.template-tile',
+  '.icon-option',
+  '.theme-tile',
+  '.color-dot',
+  '.hy-switcher button',
+  '.hy-tabs button',
+  '.segmented button',
+  '.weight-stepper button',
+  '.nav-item',
+  '.subject-add',
+].join(', ');
+
+export function ClickFX() {
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const spawn = (host: HTMLElement, x: number, y: number) => {
+      for (const child of Array.from(host.children)) {
+        if (child.classList.contains('click-ripple') || child.classList.contains('click-ring')) {
+          child.remove();
+        }
+      }
+      const left = `${x.toFixed(0)}px`;
+      const top = `${y.toFixed(0)}px`;
+      for (const className of ['click-ripple', 'click-ring']) {
+        const node = document.createElement('span');
+        node.className = className;
+        node.setAttribute('aria-hidden', 'true');
+        node.style.setProperty('--fx-x', left);
+        node.style.setProperty('--fx-y', top);
+        node.addEventListener('animationend', () => node.remove(), { once: true });
+        host.appendChild(node);
+      }
+    };
+
+    const onDown = (event: PointerEvent) => {
+      if (event.button > 0 || motionQuery.matches) return;
+      const target =
+        event.target instanceof Element ? event.target.closest<HTMLElement>(CLICK_SELECTOR) : null;
+      if (!target) return;
+      if (target.matches(':disabled, [aria-disabled="true"]')) return;
+      const bounds = target.getBoundingClientRect();
+      if (bounds.width <= 0 || bounds.height <= 0) return;
+      target.classList.add('fx-host');
+      spawn(target, event.clientX - bounds.left, event.clientY - bounds.top);
+    };
+
+    // Tastaturbedienung (Enter/Leertaste) erzeugt einen Klick ohne Mausposition.
+    const onClick = (event: MouseEvent) => {
+      if (event.detail !== 0 || motionQuery.matches) return;
+      const target =
+        event.target instanceof Element ? event.target.closest<HTMLElement>(CLICK_SELECTOR) : null;
+      if (!target) return;
+      if (target.matches(':disabled, [aria-disabled="true"]')) return;
+      const bounds = target.getBoundingClientRect();
+      if (bounds.width <= 0 || bounds.height <= 0) return;
+      target.classList.add('fx-host');
+      spawn(target, bounds.width / 2, bounds.height / 2);
+    };
+
+    window.addEventListener('pointerdown', onDown, { passive: true });
+    window.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('click', onClick);
+    };
+  }, []);
+
+  return null;
 }
 
 /** Dünne leuchtende Fortschrittslinie am oberen Rand beim Scrollen. */
