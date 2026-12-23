@@ -153,6 +153,9 @@ type Piece = {
   size: number;
   round: boolean;
   star: boolean;
+  ribbon: boolean;
+  sway: number;
+  phase: number;
 };
 
 /** Kurzer Konfetti-Ausbruch nach dem Speichern einer Note, gezeichnet auf einem Canvas. */
@@ -187,26 +190,29 @@ export function CelebrationBurst({ trigger }: { trigger: number }) {
       '#cbf36a';
     const centerX = width / 2;
     const centerY = height * 0.44;
-    const count = 68;
+    const count = 150;
 
     const pieces: Piece[] = Array.from({ length: count }, (_, index) => {
-      const angle = (Math.PI * 2 * index) / count + ((index % 5) - 2) * 0.06;
-      const distance = 150 + ((index * 53) % 240);
+      const angle = (Math.PI * 2 * index) / count + ((index % 7) - 3) * 0.05;
+      const distance = 190 + ((index * 67) % 430);
       return {
         dx: Math.cos(angle) * distance,
-        dy: Math.sin(angle) * distance - 60,
-        rot: ((index * 83) % 900) - 450,
-        delay: (index % 9) * 14,
-        dur: 900 + (index % 8) * 95,
+        dy: Math.sin(angle) * distance - 90,
+        rot: ((index * 97) % 1400) - 700,
+        delay: (index % 5) * 60 + (index % 11) * 16,
+        dur: 1050 + (index % 9) * 120,
         color: CONFETTI_COLORS[index % CONFETTI_COLORS.length],
-        size: 6 + (index % 5) * 2.4,
+        size: 7 + (index % 6) * 3,
         round: index % 4 === 0,
         star: index % 5 === 0,
+        ribbon: index % 3 === 0 && index % 4 !== 0,
+        sway: 18 + (index % 5) * 10,
+        phase: index * 0.7,
       };
     });
 
     const start = performance.now();
-    const total = 2500;
+    const total = 3200;
     let finished = false;
     const onVisibility = () => {
       if (!hiddenTab() || finished) return;
@@ -233,17 +239,38 @@ export function CelebrationBurst({ trigger }: { trigger: number }) {
       const elapsed = now - start;
       context.clearRect(0, 0, width, height);
 
-      // Drei Ringe, die sich nach außen öffnen.
-      for (let ring = 0; ring < 3; ring += 1) {
-        const progress = (elapsed - ring * 120) / 1000;
+      // Fünf Ringe, die sich nach außen öffnen.
+      const ringColors = [accent, '#5eead4', '#a78bfa', '#fde047', '#fb7185'];
+      for (let ring = 0; ring < ringColors.length; ring += 1) {
+        const progress = (elapsed - ring * 110) / 1000;
         if (progress <= 0 || progress >= 1) continue;
         const eased = 1 - Math.pow(1 - progress, 4);
-        context.globalAlpha = Math.max(0, 1 - eased) * 0.9;
-        context.strokeStyle = ring === 0 ? accent : ring === 1 ? '#5eead4' : '#a78bfa';
-        context.lineWidth = 3 - ring * 0.4;
+        context.globalAlpha = Math.max(0, 1 - eased) * 0.95;
+        context.strokeStyle = ringColors[ring];
+        context.lineWidth = 4.2 - ring * 0.5;
         context.beginPath();
-        context.arc(centerX, centerY, 74 * (0.25 + 3.35 * eased), 0, Math.PI * 2);
+        context.arc(centerX, centerY, 74 * (0.25 + 4.2 * eased), 0, Math.PI * 2);
         context.stroke();
+      }
+      // Heller Blitz im Zentrum.
+      if (elapsed < 520) {
+        const flash = elapsed / 520;
+        const flashRadius = 70 + 280 * flash;
+        const gradient = context.createRadialGradient(
+          centerX,
+          centerY,
+          0,
+          centerX,
+          centerY,
+          flashRadius,
+        );
+        gradient.addColorStop(0, `rgba(255, 255, 255, ${(1 - flash) * 0.9})`);
+        gradient.addColorStop(0.4, `rgba(203, 243, 106, ${(1 - flash) * 0.5})`);
+        gradient.addColorStop(1, 'rgba(203, 243, 106, 0)');
+        context.fillStyle = gradient;
+        context.beginPath();
+        context.arc(centerX, centerY, flashRadius, 0, Math.PI * 2);
+        context.fill();
       }
       context.globalAlpha = 1;
 
@@ -269,12 +296,19 @@ export function CelebrationBurst({ trigger }: { trigger: number }) {
         context.save();
         context.globalAlpha = Math.max(0, alpha);
         context.translate(
-          centerX + piece.dx * eased,
-          centerY + piece.dy * eased + 190 * progress * progress,
+          centerX + piece.dx * eased + Math.sin(progress * 11 + piece.phase) * piece.sway * progress,
+          centerY +
+            piece.dy * eased +
+            210 * progress * progress +
+            Math.cos(progress * 9 + piece.phase) * piece.sway * 0.6 * progress,
         );
-        context.rotate((piece.rot * progress * Math.PI) / 180);
+        context.rotate(
+          (piece.rot * progress * Math.PI) / 180 + Math.sin(progress * 11 + piece.phase) * 0.9 * progress,
+        );
         context.fillStyle = piece.color;
-        if (piece.star) {
+        if (piece.ribbon) {
+          context.fillRect(-scale * 1.5, -scale * 0.28, scale * 3, scale * 0.56);
+        } else if (piece.star) {
           drawStar(scale * 1.7);
         } else if (piece.round) {
           context.beginPath();
@@ -322,9 +356,9 @@ const TILT_SELECTOR = [
   '.table-card',
 ].join(', ');
 const MAGNET_SELECTOR = '.btn, .icon-btn';
-const TILT_MAX_X = 5;
-const TILT_MAX_Y = 7;
-const MAG_MAX = 4;
+const TILT_MAX_X = 11;
+const TILT_MAX_Y = 15;
+const MAG_MAX = 9;
 const TILT_VARS = ['--tilt-x', '--tilt-y', '--tilt-nx', '--tilt-ny', '--glow-x', '--glow-y'];
 const MAG_VARS = ['--mag-x', '--mag-y'];
 
@@ -474,20 +508,38 @@ export function ClickFX() {
 
     const spawn = (host: HTMLElement, x: number, y: number) => {
       for (const child of Array.from(host.children)) {
-        if (child.classList.contains('click-ripple') || child.classList.contains('click-ring')) {
+        if (
+          child.classList.contains('click-ripple') ||
+          child.classList.contains('click-ring') ||
+          child.classList.contains('click-spark')
+        ) {
           child.remove();
         }
       }
       const left = `${x.toFixed(0)}px`;
       const top = `${y.toFixed(0)}px`;
-      for (const className of ['click-ripple', 'click-ring']) {
+      const add = (className: string, properties?: Record<string, string>) => {
         const node = document.createElement('span');
         node.className = className;
         node.setAttribute('aria-hidden', 'true');
         node.style.setProperty('--fx-x', left);
         node.style.setProperty('--fx-y', top);
+        if (properties) {
+          for (const [name, value] of Object.entries(properties)) node.style.setProperty(name, value);
+        }
         node.addEventListener('animationend', () => node.remove(), { once: true });
         host.appendChild(node);
+      };
+      add('click-ripple');
+      add('click-ring');
+      add('click-ring click-ring--wide');
+      for (let index = 0; index < 8; index += 1) {
+        const angle = (Math.PI * 2 * index) / 8 + 0.35;
+        const distance = 46 + (index % 2) * 22;
+        add('click-spark', {
+          '--sx': `${Math.round(Math.cos(angle) * distance)}px`,
+          '--sy': `${Math.round(Math.sin(angle) * distance)}px`,
+        });
       }
     };
 
